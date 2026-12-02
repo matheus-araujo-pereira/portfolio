@@ -11,11 +11,14 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: PROFILE.name,
-  image: PROFILE.photoPath,
-  jobTitle: "Engenheiro de Software Full Stack & UI/UX",
+  jobTitle: "Engenheiro de Software Java Pleno • Full Stack",
   description: PORTFOLIO_CONTENT.pt.hero.summary,
   email: `mailto:${PROFILE.email}`,
   telephone: "+55-79-99998-4882",
+  worksFor: {
+    "@type": "GovernmentOrganization",
+    name: "Secretaria Municipal da Fazenda de Aracaju (SEMFAZ)",
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Aracaju",

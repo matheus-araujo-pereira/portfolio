@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -108,37 +107,53 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column (5 cols): Circular High-Sharpness Portrait Card */}
+          {/* Right Column (5 cols): Executive Profile Summary Card (No Photo) */}
           <div className="min-w-0 lg:col-span-5">
-            <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#111114]">
-              <div className="bg-[#F8FAFC] px-6 pt-8 pb-6 dark:bg-[#111114]">
-                <div className="mx-auto flex h-56 w-56 items-end justify-center overflow-hidden rounded-full border-2 border-white bg-zinc-200 pt-6 ring-2 ring-blue-600/35 sm:h-60 sm:w-60 dark:border-zinc-900 dark:bg-zinc-800 dark:ring-blue-500/45">
-                  <Image
-                    src={PROFILE.photoPath}
-                    alt={PROFILE.name}
-                    width={436}
-                    height={436}
-                    quality={100}
-                    priority
-                    sizes="(min-width: 640px) 240px, 224px"
-                    className="h-full w-full object-contain object-bottom"
-                  />
+            <aside
+              aria-label={PROFILE.name}
+              className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#111114]"
+            >
+              <div className="flex items-center gap-3.5 border-b border-[#E4E4E7] bg-[#F8FAFC] px-6 py-5 dark:border-[#27272A] dark:bg-[#18181B]/60">
+                <div
+                  aria-hidden="true"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#09090B] font-mono text-sm font-bold tracking-tight text-white dark:bg-[#1D4ED8]"
+                >
+                  <span>MA</span>
+                  <span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-[#3B82F6] dark:bg-[#93C5FD]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-base font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+                    {PROFILE.name}
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-[#1D4ED8] sm:text-sm dark:text-[#3B82F6]">
+                    {content.hero.profileRole}
+                  </p>
                 </div>
               </div>
 
-              <figcaption className="border-t border-[#E4E4E7] bg-[#FFFFFF] px-5 py-4 text-center dark:border-[#27272A] dark:bg-[#111114]">
-                <p className="text-base font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
-                  {PROFILE.name}
-                </p>
-                <p className="mt-0.5 text-sm font-medium text-[#1D4ED8] dark:text-[#3B82F6]">
-                  {content.hero.photoRole}
-                </p>
-                <p className="mt-2 flex items-center justify-center gap-1.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              <dl className="divide-y divide-[#E4E4E7] px-6 dark:divide-[#27272A]">
+                {content.hero.profileHighlights.map((item) => (
+                  <div key={item.label} className="py-3.5">
+                    <dt className="font-mono text-[11px] font-medium tracking-wider text-[#52525B] uppercase dark:text-[#A1A1AA]">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1 text-sm font-medium text-[#09090B] dark:text-[#FAFAFA]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E4E4E7] bg-[#F8FAFC] px-6 py-3.5 dark:border-[#27272A] dark:bg-[#18181B]/60">
+                <p className="flex items-center gap-1.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
                   <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{content.hero.photoLocation}</span>
+                  <span>{content.hero.profileLocation}</span>
                 </p>
-              </figcaption>
-            </figure>
+                <span className="rounded-md border border-[#BFDBFE] bg-[#EFF6FF] px-2 py-0.5 font-mono text-[11px] font-medium text-[#1D4ED8] dark:border-[#1D4ED8]/50 dark:bg-[#172554]/50 dark:text-[#60A5FA]">
+                  {content.hero.profileExperienceTag}
+                </span>
+              </div>
+            </aside>
           </div>
         </div>
       </div>

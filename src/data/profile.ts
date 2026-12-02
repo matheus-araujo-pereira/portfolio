@@ -12,7 +12,6 @@ export const PROFILE = {
   resumePath: "/curriculo-matheus-araujo-pereira.pdf",
   resumePathPt: "/curriculo-matheus-araujo-pereira-pt.pdf",
   resumePathEn: "/curriculo-matheus-araujo-pereira-en.pdf",
-  photoPath: "/matheus-araujo.png",
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -99,8 +98,13 @@ export interface PortfolioContent {
     secondaryCta: string;
     copyEmailLabel: string;
     copiedLabel: string;
-    photoRole: string;
-    photoLocation: string;
+    profileRole: string;
+    profileLocation: string;
+    profileExperienceTag: string;
+    profileHighlights: {
+      label: string;
+      value: string;
+    }[];
   };
   servicesSection: {
     eyebrow: string;
@@ -186,8 +190,27 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       secondaryCta: "Baixar currículo (PDF)",
       copyEmailLabel: "Copiar e-mail",
       copiedLabel: "Copiado!",
-      photoRole: "Engenheiro de Software • UI/UX",
-      photoLocation: "Aracaju, SE — Brasil",
+      profileRole: "Engenheiro de Software Java Pleno • Full Stack",
+      profileLocation: "Aracaju, SE — Brasil",
+      profileExperienceTag: "Java desde 2020",
+      profileHighlights: [
+        {
+          label: "Atuação atual",
+          value: "SEMFAZ Aracaju — Engenheiro de Software Java Pleno",
+        },
+        {
+          label: "Stack principal",
+          value: "Java, Spring Boot, Angular, Next.js & SQL",
+        },
+        {
+          label: "Formação",
+          value: "Mestrado em CC & Eng. de Computação (UFS)",
+        },
+        {
+          label: "Avaliação",
+          value: "5,0 ★ em projetos freelance (99Freelas)",
+        },
+      ],
     },
     servicesSection: {
       eyebrow: "Carta de Serviços",
@@ -440,12 +463,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       currentBadge: "Atual",
       items: [
         {
-          id: "lider-semfaz",
+          id: "semfaz-pleno",
           period: "2026 – Atual",
           current: true,
-          role: "Analista de Redes Júnior (Atuação como Engenheiro de Software)",
+          role: "Engenheiro de Software Java Pleno",
           organization:
-            "Líder Locação de Mão de Obra LTDA • Alocado na SEMFAZ Aracaju",
+            "Secretaria Municipal da Fazenda de Aracaju (SEMFAZ)",
           location: "Aracaju, SE",
           highlights: [
             "Levantamento técnico e definição de regras de negócio em sistemas arrecadatórios críticos (IPTU e ITBI).",
@@ -454,10 +477,11 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           ],
         },
         {
-          id: "inovatec-semfaz",
+          id: "semfaz-junior",
           period: "2025 – 2026",
-          role: "Programador de Sistemas de Computador Júnior",
-          organization: "InovatecJP • Alocado na SEMFAZ Aracaju",
+          role: "Engenheiro de Software Java Júnior",
+          organization:
+            "Secretaria Municipal da Fazenda de Aracaju (SEMFAZ)",
           location: "Aracaju, SE",
           highlights: [
             "Implementação de barramentos de integração e suítes de testes para órgãos externos (REDESIM, STM, ITBI, IPTU, SEFAZ, GOV.BR, 1Doc, Asterisk, PAFE, MAPAJU e Correios).",
@@ -466,9 +490,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           ],
         },
         {
-          id: "estagio-semfaz",
+          id: "semfaz-estagio",
           period: "2023 – 2025",
-          role: "Estagiário de Desenvolvimento de Software",
+          role: "Estágio em Desenvolvimento de Software Full Stack",
           organization:
             "Secretaria Municipal da Fazenda de Aracaju (SEMFAZ)",
           location: "Aracaju, SE",
@@ -565,8 +589,27 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       secondaryCta: "Download resume (PDF)",
       copyEmailLabel: "Copy email",
       copiedLabel: "Copied!",
-      photoRole: "Software Engineer • UI/UX",
-      photoLocation: "Aracaju, SE — Brazil",
+      profileRole: "Mid-Level Java Software Engineer • Full Stack",
+      profileLocation: "Aracaju, SE — Brazil",
+      profileExperienceTag: "Java since 2020",
+      profileHighlights: [
+        {
+          label: "Current role",
+          value: "SEMFAZ Aracaju — Mid-Level Java Software Engineer",
+        },
+        {
+          label: "Core stack",
+          value: "Java, Spring Boot, Angular, Next.js & SQL",
+        },
+        {
+          label: "Education",
+          value: "M.Sc. in CS & B.Eng. in Computer Eng. (UFS)",
+        },
+        {
+          label: "Client rating",
+          value: "5.0 ★ verified freelance delivery (99Freelas)",
+        },
+      ],
     },
     servicesSection: {
       eyebrow: "Services",
@@ -820,12 +863,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       currentBadge: "Current",
       items: [
         {
-          id: "lider-semfaz",
+          id: "semfaz-pleno",
           period: "2026 – Present",
           current: true,
-          role: "Junior Network Analyst (Working as Software Engineer)",
+          role: "Mid-Level Java Software Engineer",
           organization:
-            "Líder Locação de Mão de Obra LTDA • Assigned to SEMFAZ Aracaju",
+            "Municipal Treasury Department of Aracaju (SEMFAZ)",
           location: "Aracaju, SE",
           highlights: [
             "Technical discovery and business-rule definition for mission-critical municipal tax systems (IPTU and ITBI).",
@@ -834,10 +877,11 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           ],
         },
         {
-          id: "inovatec-semfaz",
+          id: "semfaz-junior",
           period: "2025 – 2026",
-          role: "Junior Computer Systems Programmer",
-          organization: "InovatecJP • Assigned to SEMFAZ Aracaju",
+          role: "Junior Java Software Engineer",
+          organization:
+            "Municipal Treasury Department of Aracaju (SEMFAZ)",
           location: "Aracaju, SE",
           highlights: [
             "Built integration buses and test suites for external public agencies (REDESIM, STM, ITBI, IPTU, SEFAZ, GOV.BR, 1Doc, Asterisk, PAFE, MAPAJU, and Correios).",
@@ -846,9 +890,9 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           ],
         },
         {
-          id: "estagio-semfaz",
+          id: "semfaz-estagio",
           period: "2023 – 2025",
-          role: "Software Development Intern",
+          role: "Full Stack Software Development Intern",
           organization:
             "Municipal Treasury Department of Aracaju (SEMFAZ)",
           location: "Aracaju, SE",

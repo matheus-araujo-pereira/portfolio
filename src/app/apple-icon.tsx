@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = {
@@ -9,11 +7,6 @@ export const size = {
 
 export const contentType = "image/png";
 
-const imageBuffer = await readFile(
-  join(process.cwd(), "public", "matheus-araujo.png")
-);
-const photoSrc = `data:image/png;base64,${imageBuffer.toString("base64")}`;
-
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -22,24 +15,27 @@ export default function AppleIcon() {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "flex-end",
+          alignItems: "center",
           justifyContent: "center",
           background: "#09090B",
           border: "6px solid #2563EB",
-          borderRadius: "9999px",
-          overflow: "hidden",
-          paddingTop: "10px",
+          borderRadius: "40px",
+          color: "#FAFAFA",
+          fontFamily: "sans-serif",
+          fontSize: "72px",
+          fontWeight: 700,
+          letterSpacing: "-0.04em",
         }}
       >
-        <img
-          src={photoSrc}
-          alt="Matheus Araujo Pereira"
-          width={168}
-          height={168}
+        <span>MA</span>
+        <div
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
+            width: "18px",
+            height: "18px",
+            borderRadius: "9999px",
+            background: "#3B82F6",
+            marginLeft: "6px",
+            marginTop: "28px",
           }}
         />
       </div>
