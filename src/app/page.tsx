@@ -41,6 +41,8 @@ const personJsonLd = {
     "MySQL",
     "Docker",
     "Jenkins",
+    "Playwright",
+    "Vitest",
     "Figma",
     "UI/UX Design",
   ],

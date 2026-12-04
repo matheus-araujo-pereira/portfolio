@@ -33,8 +33,25 @@ export interface ServiceItem {
   whatsappMessage: string;
 }
 
+export type ProjectGroupId = "interactive-demos" | "production-research";
+
+export interface ProjectGroupNote {
+  badge: string;
+  textBeforeCode: string;
+  codeRef: string;
+  textAfterCode: string;
+}
+
+export interface ProjectGroupMeta {
+  id: ProjectGroupId;
+  title: string;
+  subtitle: string;
+  note?: ProjectGroupNote;
+}
+
 export interface ProjectItem {
   id: string;
+  group: ProjectGroupId;
   category: string;
   badge: string;
   title: string;
@@ -42,6 +59,8 @@ export interface ProjectItem {
   tags: string[];
   link: string;
   linkLabel: string;
+  secondaryLink?: string;
+  secondaryLinkLabel?: string;
 }
 
 export interface StackCategory {
@@ -117,6 +136,7 @@ export interface PortfolioContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    groups: ProjectGroupMeta[];
     items: ProjectItem[];
   };
   reviewAndStack: {
@@ -299,10 +319,128 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       eyebrow: "Portfólio",
       title: "Projetos em destaque",
       subtitle:
-        "Cases reais entregues em produção governamental, pesquisa universitária, consultoria freelance e engenharia documental.",
+        "Aplicações web interativas publicadas na Vercel e entregas consolidadas em produção governamental, pesquisa universitária, consultoria freelance e engenharia documental.",
+      groups: [
+        {
+          id: "interactive-demos",
+          title: "Aplicações Web & Cases Interativos",
+          subtitle:
+            "Quatro projetos publicados na Vercel com demonstração navegável, código aberto no GitHub e suítes de testes automatizados.",
+          note: {
+            badge: "demo_vitrine",
+            textBeforeCode:
+              "Operam em modo vitrine autossuficiente na Vercel, sem depender de banco externo ou chaves obrigatórias, mantendo ",
+            codeRef: "supabase/schema.sql",
+            textAfterCode:
+              " documentado em cada repositório como referência de produção.",
+          },
+        },
+        {
+          id: "production-research",
+          title: "Produção, Pesquisa, UI/UX & Engenharia Documental",
+          subtitle:
+            "Cases reais entregues em produção governamental, pesquisa clínica universitária, design de produto freelance e diagramação científica.",
+        },
+      ],
       items: [
         {
+          id: "lp-cms-tracker",
+          group: "interactive-demos",
+          category: "CMS & Conversão • Next.js",
+          badge: "Demo • Painel /admin",
+          title:
+            "LP CMS Tracker — Landing Page Dinâmica com CMS e Rastreamento",
+          description:
+            "Landing page dinâmica em Next.js, TypeScript e Tailwind CSS com painel /admin para edição sem código de seções, cases, SEO e links dinâmicos de WhatsApp com preservação de UTMs, além de camada configurável para Google Analytics 4, Meta Pixel e dataLayer, validada com Vitest e Playwright.",
+          tags: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "GA4 / Meta Pixel",
+            "UTMs & dataLayer",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://lp-cms-tracker.vercel.app/",
+          linkLabel: "Abrir demo na Vercel",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/lp-cms-tracker",
+          secondaryLinkLabel: "Código no GitHub",
+        },
+        {
+          id: "prontuario-diario-mvp",
+          group: "interactive-demos",
+          category: "HealthTech • Mobile-First",
+          badge: "Demo • Auditoria & PDF",
+          title:
+            "Prontuário Diário MVP — Gestão de Residentes, Auditoria e Exportação em PDF",
+          description:
+            "Aplicação web mobile-first em Next.js 16, TypeScript e Tailwind CSS v4 para registro diário de rotinas assistenciais, contagem de fraldas, ocorrências e rastreabilidade automática por perfil (enfermeiro, cuidador e gestor), com histórico mensal e geração de relatório em PDF via jsPDF, validada com Playwright.",
+          tags: [
+            "Next.js 16",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "jsPDF",
+            "Auditoria por Perfil",
+            "Playwright",
+          ],
+          link: "https://prontuario-diario-mvp.vercel.app",
+          linkLabel: "Abrir demo na Vercel",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/prontuario-diario-mvp",
+          secondaryLinkLabel: "Código no GitHub",
+        },
+        {
+          id: "rag-docs-studio",
+          group: "interactive-demos",
+          category: "IA Aplicada & RAG • Busca Documental",
+          badge: "Demo • Citações & Fallback",
+          title:
+            "RAG Docs Studio — Assistente com RAG, Citações e Fallback Controlado",
+          description:
+            "Aplicação em Next.js 16.5, TypeScript e Tailwind CSS 4 para consulta documental baseada em recuperação ranqueada (RAG) com exibição de citações de trechos/chunks, pontuação de confiança, fallback controlado contra alucinações, rate limiting com Retry-After e suporte opcional a OpenAI e Gemini com fallback local, validada com Vitest e Playwright.",
+          tags: [
+            "Next.js 16.5",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "RAG",
+            "OpenAI / Gemini",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://rag-docs-studio.vercel.app/",
+          linkLabel: "Abrir demo na Vercel",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/rag-docs-studio",
+          secondaryLinkLabel: "Código no GitHub",
+        },
+        {
+          id: "checkout-crm-webhook",
+          group: "interactive-demos",
+          category: "Pagamentos, Webhooks & CRM",
+          badge: "Demo • HMAC & Idempotência",
+          title:
+            "Checkout CRM Webhook — Captura Pré-Checkout, Webhooks Idempotentes e CRM",
+          description:
+            "Aplicação em Next.js 15, TypeScript estrito e Tailwind CSS para captura pré-checkout com atribuição UTM, processamento seguro de webhooks com assinatura HMAC-SHA256 (crypto.timingSafeEqual) e idempotência por event_id, auditoria/reprocessamento e CRM com segmentação automática e linha do tempo, validada com Vitest e Playwright.",
+          tags: [
+            "Next.js 15",
+            "TypeScript",
+            "Tailwind CSS",
+            "HMAC-SHA256",
+            "Idempotência",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://checkout-crm-webhook.vercel.app",
+          linkLabel: "Abrir demo na Vercel",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/checkout-crm-webhook",
+          secondaryLinkLabel: "Código no GitHub",
+        },
+        {
           id: "sigea",
+          group: "production-research",
           category: "Pesquisa & Saúde • UFS",
           badge: "100% Cobertura de Testes",
           title:
@@ -322,6 +460,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "thomas-clay",
+          group: "production-research",
           category: "UI/UX & Catálogo Web • Freelance",
           badge: "Avaliação 5,0 ★",
           title: "Thomas Clay — Catálogo Web, Design System & Guia Editorial",
@@ -339,6 +478,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "semfaz-pix",
+          group: "production-research",
           category: "Setor Público • Alta Criticidade",
           badge: "Produção em Larga Escala",
           title:
@@ -358,6 +498,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "diagramacao-latex",
+          group: "production-research",
           category: "Engenharia Documental • ABNT",
           badge: "LaTeX / abnTeX2",
           title: "Diagramação Técnica & Científica (ABNT / LaTeX)",
@@ -444,6 +585,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "JUnit 4/5",
             "TestNG",
             "JaCoCo",
+            "Vitest",
+            "Playwright",
             "Jenkins (CI/CD)",
             "Docker",
             "Git & GitHub",
@@ -698,10 +841,128 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       eyebrow: "Portfolio",
       title: "Featured projects",
       subtitle:
-        "Real-world work delivered across government finance, university clinical research, freelance product design, and document engineering.",
+        "Interactive web applications deployed on Vercel alongside real-world work across government finance, university clinical research, freelance product design, and document engineering.",
+      groups: [
+        {
+          id: "interactive-demos",
+          title: "Interactive Web Applications & Live Cases",
+          subtitle:
+            "Four projects deployed on Vercel with navigable live demos, open-source GitHub repositories, and automated test suites.",
+          note: {
+            badge: "demo_vitrine",
+            textBeforeCode:
+              "All four projects run in self-contained showcase mode on Vercel without external database dependencies or required API keys, while keeping ",
+            codeRef: "supabase/schema.sql",
+            textAfterCode:
+              " documented in each repository as a production reference.",
+          },
+        },
+        {
+          id: "production-research",
+          title: "Production, Research, UI/UX & Document Engineering",
+          subtitle:
+            "Proven deliveries across municipal tax systems, university clinical research, freelance product design, and scientific typesetting.",
+        },
+      ],
       items: [
         {
+          id: "lp-cms-tracker",
+          group: "interactive-demos",
+          category: "CMS & Conversion • Next.js",
+          badge: "Live Demo • /admin CMS",
+          title:
+            "LP CMS Tracker — Dynamic Landing Page with CMS & Tracking",
+          description:
+            "Dynamic landing page built with Next.js, TypeScript, and Tailwind CSS featuring an /admin panel for no-code editing of sections, cases, SEO, and UTM-preserving WhatsApp links, plus a configurable layer for Google Analytics 4, Meta Pixel, and dataLayer, validated with Vitest and Playwright.",
+          tags: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "GA4 / Meta Pixel",
+            "UTMs & dataLayer",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://lp-cms-tracker.vercel.app/",
+          linkLabel: "Open live demo",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/lp-cms-tracker",
+          secondaryLinkLabel: "View code on GitHub",
+        },
+        {
+          id: "prontuario-diario-mvp",
+          group: "interactive-demos",
+          category: "HealthTech • Mobile-First",
+          badge: "Live Demo • Audit & PDF",
+          title:
+            "Prontuário Diário MVP — Resident Care, Audit Trail & PDF Export",
+          description:
+            "Mobile-first web application built with Next.js 16, TypeScript, and Tailwind CSS v4 for daily care routines, diaper counts, incidents, and automatic role-based traceability (nurse, caregiver, and manager), featuring monthly history and PDF report generation via jsPDF, validated with Playwright.",
+          tags: [
+            "Next.js 16",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "jsPDF",
+            "Role-Based Audit",
+            "Playwright",
+          ],
+          link: "https://prontuario-diario-mvp.vercel.app",
+          linkLabel: "Open live demo",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/prontuario-diario-mvp",
+          secondaryLinkLabel: "View code on GitHub",
+        },
+        {
+          id: "rag-docs-studio",
+          group: "interactive-demos",
+          category: "Applied AI & RAG • Document Search",
+          badge: "Live Demo • Citations & Fallback",
+          title:
+            "RAG Docs Studio — RAG Assistant with Citations & Controlled Fallback",
+          description:
+            "Built with Next.js 16.5, TypeScript, and Tailwind CSS 4 for document Q&A using ranked retrieval (RAG) with chunk citations, confidence scoring, controlled anti-hallucination fallback, Retry-After rate limiting, and optional OpenAI and Gemini support with local fallback, validated with Vitest and Playwright.",
+          tags: [
+            "Next.js 16.5",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "RAG",
+            "OpenAI / Gemini",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://rag-docs-studio.vercel.app/",
+          linkLabel: "Open live demo",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/rag-docs-studio",
+          secondaryLinkLabel: "View code on GitHub",
+        },
+        {
+          id: "checkout-crm-webhook",
+          group: "interactive-demos",
+          category: "Payments, Webhooks & CRM",
+          badge: "Live Demo • HMAC & Idempotency",
+          title:
+            "Checkout CRM Webhook — Pre-Checkout Capture, Idempotent Webhooks & CRM",
+          description:
+            "Built with Next.js 15, strict TypeScript, and Tailwind CSS for pre-checkout lead capture with UTM attribution, secure webhook processing via HMAC-SHA256 verification (crypto.timingSafeEqual) and event_id idempotency, audit/reprocessing, and CRM with automatic segmentation and timeline, validated with Vitest and Playwright.",
+          tags: [
+            "Next.js 15",
+            "TypeScript",
+            "Tailwind CSS",
+            "HMAC-SHA256",
+            "Idempotency",
+            "Vitest",
+            "Playwright",
+          ],
+          link: "https://checkout-crm-webhook.vercel.app",
+          linkLabel: "Open live demo",
+          secondaryLink:
+            "https://github.com/matheus-araujo-pereira/checkout-crm-webhook",
+          secondaryLinkLabel: "View code on GitHub",
+        },
+        {
           id: "sigea",
+          group: "production-research",
           category: "Research & Healthcare • UFS",
           badge: "100% Test Coverage",
           title:
@@ -721,6 +982,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "thomas-clay",
+          group: "production-research",
           category: "UI/UX & Web Catalog • Freelance",
           badge: "5.0 ★ Rating",
           title: "Thomas Clay — Web Catalog, Design System & Brand Guide",
@@ -738,6 +1000,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "semfaz-pix",
+          group: "production-research",
           category: "GovTech • Mission-Critical",
           badge: "Large-Scale Production",
           title:
@@ -757,6 +1020,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
         },
         {
           id: "diagramacao-latex",
+          group: "production-research",
           category: "Document Engineering • ABNT",
           badge: "LaTeX / abnTeX2",
           title: "Technical & Scientific Typesetting (ABNT / LaTeX)",
@@ -844,6 +1108,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "JUnit 4/5",
             "TestNG",
             "JaCoCo",
+            "Vitest",
+            "Playwright",
             "Jenkins (CI/CD)",
             "Docker",
             "Git & GitHub",
