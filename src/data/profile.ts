@@ -100,6 +100,10 @@ export interface ResumeDownload {
 }
 
 export interface PortfolioContent {
+  meta: {
+    title: string;
+    description: string;
+  };
   nav: NavItem[];
   resume: ResumeDownload;
   header: {
@@ -136,6 +140,12 @@ export interface PortfolioContent {
     eyebrow: string;
     title: string;
     subtitle: string;
+    a11y: {
+      projectsCountLabel: string;
+      showcaseNoteLabel: string;
+      technologiesLabel: string;
+      opensInNewTab: string;
+    };
     groups: ProjectGroupMeta[];
     items: ProjectItem[];
   };
@@ -182,6 +192,12 @@ export interface PortfolioContent {
 
 export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
   pt: {
+    meta: {
+      title:
+        "Matheus Araujo Pereira — Engenheiro de Software Full Stack & UI/UX",
+      description:
+        "Engenharia de software e produtos digitais sob medida em Aracaju, SE. Java, Spring Boot, Angular, Next.js, bancos relacionais e UI/UX Design.",
+    },
     nav: [
       { label: "Serviços", href: "#servicos", id: "servicos" },
       { label: "Projetos", href: "#projetos", id: "projetos" },
@@ -267,7 +283,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Páginas rápidas, modernas e responsivas para empresas, escritórios, clínicas e especialistas — projetadas com SEO técnico, performance e foco direto em conversão.",
           deliverables: [
             "Layout sob medida pensado para credibilidade e leitura",
-            "SEO técnico, metadados sociais (OpenGraph) e carregamento rápido",
+            "SEO técnico, metadados sociais (Open Graph) e carregamento rápido",
             "Captação direta via WhatsApp e canais de atendimento",
           ],
           tags: [
@@ -284,16 +300,16 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           id: "lojas-plataformas",
           title: "Lojas Virtuais & Plataformas Digitais",
           description:
-            "E-commerces e plataformas para produtos físicos ou digitais com checkout integrado (Pix e Cartão), área restrita do cliente, entrega segura de arquivos e gestão autônoma.",
+            "E-commerces e plataformas para produtos físicos ou digitais com checkout integrado (PIX e Cartão), área restrita do cliente, entrega segura de arquivos e gestão autônoma.",
           deliverables: [
-            "Checkout integrado com Pix e Cartão de Crédito",
+            "Checkout integrado com PIX e Cartão de Crédito",
             "Área do cliente com proteção de arquivos digitais",
             "Painel administrativo intuitivo sem depender de código",
           ],
           tags: [
             "Next.js",
             "PostgreSQL",
-            "Checkout Pix/Cartão",
+            "Checkout PIX/Cartão",
             "Storage Privado",
           ],
           whatsappMessage:
@@ -320,6 +336,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       title: "Projetos em destaque",
       subtitle:
         "Aplicações web interativas publicadas na Vercel e entregas consolidadas em produção governamental, pesquisa universitária, consultoria freelance e engenharia documental.",
+      a11y: {
+        projectsCountLabel: "projetos",
+        showcaseNoteLabel: "Nota técnica sobre o modo vitrine",
+        technologiesLabel: "Tecnologias utilizadas",
+        opensInNewTab: "abre em nova aba",
+      },
       groups: [
         {
           id: "interactive-demos",
@@ -384,7 +406,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Auditoria por Perfil",
             "Playwright",
           ],
-          link: "https://prontuario-diario-mvp.vercel.app",
+          link: "https://prontuario-diario-mvp.vercel.app/",
           linkLabel: "Abrir demo na Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/prontuario-diario-mvp",
@@ -398,7 +420,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           title:
             "RAG Docs Studio — Assistente com RAG, Citações e Fallback Controlado",
           description:
-            "Aplicação em Next.js 16.5, TypeScript e Tailwind CSS 4 para consulta documental baseada em recuperação ranqueada (RAG) com exibição de citações de trechos/chunks, pontuação de confiança, fallback controlado contra alucinações, rate limiting com Retry-After e suporte opcional a OpenAI e Gemini com fallback local, validada com Vitest e Playwright.",
+            "Aplicação em Next.js 16.5, TypeScript e Tailwind CSS v4 para consulta documental baseada em recuperação ranqueada (RAG) com exibição de citações de trechos/chunks, pontuação de confiança, fallback controlado contra alucinações, rate limiting com Retry-After e suporte opcional a OpenAI e Gemini com fallback local, validada com Vitest e Playwright.",
           tags: [
             "Next.js 16.5",
             "TypeScript",
@@ -432,7 +454,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Vitest",
             "Playwright",
           ],
-          link: "https://checkout-crm-webhook.vercel.app",
+          link: "https://checkout-crm-webhook.vercel.app/",
           linkLabel: "Abrir demo na Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/checkout-crm-webhook",
@@ -615,7 +637,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           location: "Aracaju, SE",
           highlights: [
             "Levantamento técnico e definição de regras de negócio em sistemas arrecadatórios críticos (IPTU e ITBI).",
-            "Arquitetura de serviços assíncronos e emissão de demonstrativos fiscais via JasperSoft.",
+            "Arquitetura de serviços assíncronos e emissão de demonstrativos fiscais via JasperReports.",
             "Modelagem relacional, diagramas UML, homologação via Jenkins, mentoria técnica de estagiários e cerimônias ágeis.",
           ],
         },
@@ -704,6 +726,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
     },
   },
   en: {
+    meta: {
+      title:
+        "Matheus Araujo Pereira — Full Stack Software Engineer & UI/UX",
+      description:
+        "Software engineering and bespoke digital products based in Aracaju, Brazil. Java, Spring Boot, Angular, Next.js, relational databases, and UI/UX Design.",
+    },
     nav: [
       { label: "Services", href: "#servicos", id: "servicos" },
       { label: "Projects", href: "#projetos", id: "projetos" },
@@ -789,7 +817,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Fast, modern, responsive websites for companies, offices, clinics, and specialists — built with technical SEO, high performance, and a clear path to conversion.",
           deliverables: [
             "Bespoke layout designed for trust and readability",
-            "Technical SEO, OpenGraph previews, and fast load times",
+            "Technical SEO, Open Graph previews, and fast load times",
             "Direct lead capture via WhatsApp and contact flows",
           ],
           tags: [
@@ -806,16 +834,16 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           id: "lojas-plataformas",
           title: "E-Commerce & Digital Platforms",
           description:
-            "Online stores and platforms for physical or digital products with integrated checkout (Pix & Card), private customer area, protected file delivery, and self-service admin panel.",
+            "Online stores and platforms for physical or digital products with integrated checkout (PIX & Card), private customer area, protected file delivery, and self-service admin panel.",
           deliverables: [
-            "Integrated Pix and Credit Card checkout flows",
+            "Integrated PIX and Credit Card checkout flows",
             "Customer area with secure digital file delivery",
             "Intuitive admin panel requiring zero code to manage",
           ],
           tags: [
             "Next.js",
             "PostgreSQL",
-            "Pix/Card Checkout",
+            "PIX/Card Checkout",
             "Private Storage",
           ],
           whatsappMessage:
@@ -842,6 +870,12 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       title: "Featured projects",
       subtitle:
         "Interactive web applications deployed on Vercel alongside real-world work across government finance, university clinical research, freelance product design, and document engineering.",
+      a11y: {
+        projectsCountLabel: "projects",
+        showcaseNoteLabel: "Technical note on showcase mode",
+        technologiesLabel: "Technologies used",
+        opensInNewTab: "opens in a new tab",
+      },
       groups: [
         {
           id: "interactive-demos",
@@ -884,7 +918,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Playwright",
           ],
           link: "https://lp-cms-tracker.vercel.app/",
-          linkLabel: "Open live demo",
+          linkLabel: "Open demo on Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/lp-cms-tracker",
           secondaryLinkLabel: "View code on GitHub",
@@ -906,8 +940,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Role-Based Audit",
             "Playwright",
           ],
-          link: "https://prontuario-diario-mvp.vercel.app",
-          linkLabel: "Open live demo",
+          link: "https://prontuario-diario-mvp.vercel.app/",
+          linkLabel: "Open demo on Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/prontuario-diario-mvp",
           secondaryLinkLabel: "View code on GitHub",
@@ -920,7 +954,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           title:
             "RAG Docs Studio — RAG Assistant with Citations & Controlled Fallback",
           description:
-            "Built with Next.js 16.5, TypeScript, and Tailwind CSS 4 for document Q&A using ranked retrieval (RAG) with chunk citations, confidence scoring, controlled anti-hallucination fallback, Retry-After rate limiting, and optional OpenAI and Gemini support with local fallback, validated with Vitest and Playwright.",
+            "Built with Next.js 16.5, TypeScript, and Tailwind CSS v4 for document Q&A using ranked retrieval (RAG) with chunk citations, confidence scoring, controlled anti-hallucination fallback, Retry-After rate limiting, and optional OpenAI and Gemini support with local fallback, validated with Vitest and Playwright.",
           tags: [
             "Next.js 16.5",
             "TypeScript",
@@ -931,7 +965,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Playwright",
           ],
           link: "https://rag-docs-studio.vercel.app/",
-          linkLabel: "Open live demo",
+          linkLabel: "Open demo on Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/rag-docs-studio",
           secondaryLinkLabel: "View code on GitHub",
@@ -954,8 +988,8 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Vitest",
             "Playwright",
           ],
-          link: "https://checkout-crm-webhook.vercel.app",
-          linkLabel: "Open live demo",
+          link: "https://checkout-crm-webhook.vercel.app/",
+          linkLabel: "Open demo on Vercel",
           secondaryLink:
             "https://github.com/matheus-araujo-pereira/checkout-crm-webhook",
           secondaryLinkLabel: "View code on GitHub",
@@ -1138,7 +1172,7 @@ export const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
           location: "Aracaju, SE",
           highlights: [
             "Technical discovery and business-rule definition for mission-critical municipal tax systems (IPTU and ITBI).",
-            "Asynchronous service architecture and tax statement generation using JasperSoft.",
+            "Asynchronous service architecture and tax statement generation using JasperReports.",
             "Relational modeling, UML diagrams, Jenkins staging deployments, intern mentorship, and agile ceremonies.",
           ],
         },

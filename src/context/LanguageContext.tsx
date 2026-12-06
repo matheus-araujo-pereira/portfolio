@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { PORTFOLIO_CONTENT } from "@/data/profile";
 
 export type Locale = "pt" | "en";
 
@@ -56,11 +57,21 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLocale: () => {},
 });
 
+function syncDocumentMeta(locale: Locale) {
+  const { title, description } = PORTFOLIO_CONTENT[locale].meta;
+  document.documentElement.lang = locale === "en" ? "en" : "pt-BR";
+  document.title = title;
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription) {
+    metaDescription.setAttribute("content", description);
+  }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    document.documentElement.lang = locale === "en" ? "en" : "pt-BR";
+    syncDocumentMeta(locale);
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
@@ -69,7 +80,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage errors in restricted browsing modes
     }
-    document.documentElement.lang = next === "en" ? "en" : "pt-BR";
+    syncDocumentMeta(next);
     window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 

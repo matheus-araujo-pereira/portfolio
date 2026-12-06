@@ -44,6 +44,9 @@ export const metadata: Metadata = {
     "TypeScript",
     "PostgreSQL",
     "Oracle DB",
+    "Playwright",
+    "Vitest",
+    "RAG",
     "UI/UX Design",
     "Figma",
     "Aracaju",
@@ -78,7 +81,7 @@ export const metadata: Metadata = {
     title:
       "Matheus Araujo Pereira — Engenheiro de Software Full Stack & UI/UX",
     description:
-      "Software engineering and bespoke digital products. Java, Spring Boot, Angular, Next.js, PostgreSQL, Oracle DB & UI/UX Design.",
+      "Engenharia de software e produtos digitais sob medida. Java, Spring Boot, Angular, Next.js, PIX tributário na SEMFAZ Aracaju e UI/UX Design.",
   },
   robots: {
     index: true,
@@ -112,6 +115,7 @@ const initScript = `
     var storedLang = localStorage.getItem('portfolio-lang');
     if (storedLang === 'en') {
       document.documentElement.lang = 'en';
+      document.title = 'Matheus Araujo Pereira — Full Stack Software Engineer & UI/UX';
     }
   } catch (e) {}
 })();
